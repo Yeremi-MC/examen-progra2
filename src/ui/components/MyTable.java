@@ -87,7 +87,16 @@ public class MyTable extends JTable {
         }
         addRow(new Object[]{materiaVacia,nota});
     }
-    
+
+    public boolean removeSelectedRow(){
+        int selecFila=getSelectedRow();
+        if(selecFila<0){
+            return false;
+        }
+        model.removeRow(selecFila);
+        return true;
+    }
+
     public JScrollPane inScrollPane() {
         JScrollPane scrollPane = new JScrollPane(this);
         Color border = theme.buttonBorderColor();

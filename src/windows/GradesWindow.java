@@ -46,6 +46,10 @@ public class GradesWindow extends JFrame {
         MyButton botonAgrega=new MyButton("Agregar",baseTheme,10);
         botonAgrega.setPreferredSize(new Dimension(110,38));
 
+        MyButton botonBorrar=new MyButton("Borrar", baseTheme, 10);
+        botonBorrar.setPreferredSize(new Dimension(110,38));
+        //el boton borrar se ve en la pantalla completa no en la default
+
         // mock data
         String[] columns = { "Subject", "Grade" };
         Object[][] data = {
@@ -61,6 +65,7 @@ public class GradesWindow extends JFrame {
         p1.add(note);
         p1.add(textoNota);
         p1.add(botonAgrega);
+        p1.add(botonBorrar);
         panel.add(p1,BorderLayout.NORTH);
 
         MyTable table = new MyTable(columns, data, baseTheme);
@@ -75,6 +80,13 @@ public class GradesWindow extends JFrame {
                 textoMateria.requestFocusInWindow();
             }catch(IllegalArgumentException ee){
                 JOptionPane.showMessageDialog(this,ee.getMessage(),"Error de validacion",JOptionPane.WARNING_MESSAGE);
+            }
+        });
+
+        botonBorrar.addActionListener(e->{
+            boolean borra=table.removeSelectedRow();
+            if(!borra){
+                JOptionPane.showMessageDialog(this,"Selecciona una fila de la tabla para eliminarla","Sin seleccion",JOptionPane.INFORMATION_MESSAGE);
             }
         });
         
