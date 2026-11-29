@@ -70,6 +70,24 @@ public class MyTable extends JTable {
         model.addRow(row);
     }
 
+    public void agregarCalificacion(String materia,String notaTexto){
+        String materiaVacia=(materia==null)?"":materia.trim();
+        if(materiaVacia.isEmpty()){
+            throw new IllegalArgumentException("La materia no puede estar vacia");
+        }
+        String notaVacia=(notaTexto==null)?"":notaTexto.trim();
+        int nota;
+        try {
+            nota=Integer.parseInt(notaVacia);
+        }catch(NumberFormatException e){
+            throw new IllegalArgumentException("La nota debe ser un numero entero");
+        }
+        if(nota<0||nota>100){
+            throw new IllegalArgumentException("Nota invalida, debe estar entre 0 y 100");
+        }
+        addRow(new Object[]{materiaVacia,nota});
+    }
+    
     public JScrollPane inScrollPane() {
         JScrollPane scrollPane = new JScrollPane(this);
         Color border = theme.buttonBorderColor();
